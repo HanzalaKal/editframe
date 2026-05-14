@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+/* ── Base keyframes ───────────────────────────────────────────────────────── */
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+/* Word / char reveal */
+@keyframes word-in {
+  from { opacity: 0; transform: translateY(22px) scale(0.93); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+/* Horizontal slides */
+@keyframes slide-from-left {
+  from { opacity: 0; transform: translateX(-64px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slide-from-right {
+  from { opacity: 0; transform: translateX(64px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Scene-level transitions */
+
+/* Glitch dissolve — for CRT scene exit */
+@keyframes glitch-out {
+  0%   { opacity: 1; transform: translateX(0)   skewX(0deg);   filter: hue-rotate(0deg); }
+  20%  { opacity: 1; transform: translateX(-8px) skewX(-3deg);  filter: hue-rotate(90deg); }
+  40%  { opacity: 1; transform: translateX(6px)  skewX(2deg);   filter: hue-rotate(180deg) brightness(1.4); }
+  60%  { opacity: 0.6; transform: translateX(-4px); filter: brightness(2); }
+  80%  { opacity: 0.3; }
+  100% { opacity: 0; transform: translateX(0) skewX(0deg);     filter: none; }
+}
+
+/* Slide-wipe in from right — for services scene */
+@keyframes slide-wipe-in {
+  from { opacity: 0; transform: translateX(80px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Scale in — for split-screen */
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(1.04); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Vertical grow — for accent bar / divider line */
+@keyframes grow-down {
+  from { transform: scaleY(0); transform-origin: top center; }
+  to   { transform: scaleY(1); transform-origin: top center; }
+}
+
+/* Ken Burns — slow camera drift on images */
+@keyframes ken-burns-left {
+  from { transform: scale(1.08) translate(2%, 1%); }
+  to   { transform: scale(1)    translate(0, 0); }
+}
+@keyframes ken-burns-right {
+  from { transform: scale(1)    translate(0, 0); }
+  to   { transform: scale(1.08) translate(-2%, -1%); }
+}
+
+/* ── Stagger helpers (for ef-text-segment) ───────────────────────────────── */
+
+.fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+  animation-delay: var(--ef-stagger-offset);
+}
+.slide-in-left {
+  animation: slide-from-left 0.6s ease-out forwards;
+  animation-delay: var(--ef-stagger-offset);
+}
+.slide-in-right {
+  animation: slide-from-right 0.6s ease-out forwards;
+  animation-delay: var(--ef-stagger-offset);
+}
+
+/* ── Shader brand utilities ──────────────────────────────────────────────── */
+
+.shader-pixel-bg {
+  background-image: radial-gradient(circle, #39ff14 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.06;
+}
+.shader-grid-bg {
+  background-image:
+    linear-gradient(rgba(57,255,20,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(57,255,20,0.05) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+.shader-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #39ff14;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px #39ff14;
+}
+.shader-rule {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(57,255,20,0.4), transparent);
+}
+.shader-cta-bg {
+  background: radial-gradient(ellipse 100% 60% at 50% 50%, rgba(57,255,20,0.04), transparent 70%);
+}
